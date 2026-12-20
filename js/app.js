@@ -91,9 +91,17 @@
   const badge = (k) => (k === 'ok' ? '<span class="badge ok">✓ BandLab help</span>' : '<span class="badge unsure">? check your app</span>');
   function fixHTML(key, n, open) {
     const f = A.FIXES[key]; if (!f) return '';
+    const fill = (t) => t.replace('{n}', n || 2);
+    const way = (w) => `<ol class="steps">${w.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+      <p class="start"><b>Starting setting:</b> ${fill(w.start)}</p>`;
+    let body;
+    if (f.ways) {
+      body = f.ways.map((w) => w.member
+        ? `<details class="member"><summary>${w.label}</summary>${way(w)}</details>`
+        : `<h5 class="way">${w.label}</h5>${way(w)}`).join('');
+    } else body = way(f);
     return `<details class="fix"${open ? ' open' : ''}><summary>🛠 Fix it in BandLab: ${f.title}</summary>
-      <ol class="steps">${f.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
-      <p class="start"><b>Starting setting:</b> ${f.start.replace('{n}', n || 2)}</p>
+      ${body}
       <div class="listen"><b>🎧 Listen for:</b> ${f.listen}</div>
       ${f.notes.map(([k, t]) => `<p class="small">${badge(k)} ${t}</p>`).join('')}</details>`;
   }
@@ -248,12 +256,12 @@
 
   /* ---------- starter chain ---------- */
   const CHAIN = [
-    ['1. Visual EQ: cut the rumble', 'rumble'],
-    ['2. Visual EQ: clear the mud (if your voice sounds boxy)', 'mud'],
+    ['1. EQ: cut the rumble', 'rumble'],
+    ['2. EQ: clear the mud (if your voice sounds boxy)', 'mud'],
     ['3. Compressor: even out loud and soft lines', 'uneven'],
     ['4. DeEsser: soften the S sounds', 'sibilance'],
     ['5. A little shine (optional)', 'dull'],
-    ['6. Vocal Verb + delay: R&B space', 'space'],
+    ['6. Reverb + delay: R&B space', 'space'],
   ];
   $('#chain').innerHTML = CHAIN.map(([t, k]) => `<div class="finding info chainstep"><h4>${t}</h4>${fixHTML(k)}</div>`).join('');
 

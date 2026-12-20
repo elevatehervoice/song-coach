@@ -292,7 +292,7 @@
           title: `A little ${flat ? 'under' : 'over'} the guide's note (${flat ? 'flat' : 'sharp'})`,
           plain: `Here you're about ${Math.abs(sp.cents)} cents ${flat ? 'below' : 'above'} the guide (100 cents = one note on a piano). That's close, but you can hear it on long notes.`,
           steps: ['Easiest: re-sing it. ' + RESING + ' Hold the note steady and think "aim a tiny bit ' + (flat ? 'higher' : 'lower') + '".',
-            'Or soften it with <b>AutoPitch</b> in the Fx list. It gently pulls your notes onto the right pitch. Keep it subtle so it doesn\'t sound robotic. ' + OK,
+            'Or soften it with <b>AutoPitch</b> in the Fx list. The <b>Classic</b> effect is one of the free ones, and it gently pulls your notes onto the right pitch. Keep it subtle so it doesn\'t sound robotic. ' + OK,
             'AutoPitch works best when it knows your song\'s key. I couldn\'t confirm where the key setting is on mobile. ' + UN],
           listen: 'Listen to long, held notes. If they feel sour or "not quite there" against the chords, fix them. If they sound good to you, leave them.',
         };

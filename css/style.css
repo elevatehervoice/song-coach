@@ -204,3 +204,8 @@ footer { text-align: center; padding: 26px 16px calc(30px + env(safe-area-inset-
 .gtime { float: right; font-weight: 800; font-size: 1.15rem; color: var(--gold); font-variant-numeric: tabular-nums; }
 .btn.sm { padding: 8px 12px; font-size: .9rem; margin-top: 4px; }
 .hear { margin: 4px 0 6px; }
+
+/* free vs members */
+h5.way { margin: 14px 0 4px; font-size: .95rem; color: var(--green); }
+details.member { background: var(--panel2); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; margin: 12px 0; }
+details.member > summary { color: #d3b5f5; font-size: .93rem; }
