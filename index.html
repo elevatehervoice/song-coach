@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a12">
+<meta name="description" content="A friendly beginner helper for mixing your vocals over beats in the BandLab iPhone app.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Song Coach">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b2a8c'/%3E%3Cpath d='M26 44a7 7 0 1 1-4-6.3V16l20-5v25a7 7 0 1 1-4-6.3V18l-12 3z' fill='%23e3b341'/%3E%3C/svg%3E">
+<title>Song Coach</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#home" class="brand"><span class="logo">♪</span> Song Coach</a>
+  <p class="tag">Your friendly BandLab mix buddy</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#home">Home</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#setup">1 · Setup</a>
+  <a href="#record">2 · Record</a>
+  <a href="#mix">3 · Mix Check</a>
+  <a href="#compare">4 · Compare</a>
+  <a href="#layers">5 · Layering</a>
+  <a href="#finish">6 · Finish</a>
+  <a href="#mac">Mac (later)</a>
+</nav>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="page">
+  <div class="hero">
+    <h1>Let's make your voice and the beat <span class="gold">feel like one song.</span></h1>
+    <p>Hi friend 💜 This page walks you through making songs in the <b>BandLab iPhone app</b>, from bringing in your beat to the final export. No engineer talk, just what to tap and what to listen for.</p>
+  </div>
+
+  <div class="grid">
+    <a class="card link" href="#checklist"><span class="num">✓</span><h3>Song checklist</h3><p>Always know what's next.</p></a>
+    <a class="card link" href="#setup"><span class="num">1</span><h3>Stem setup</h3><p>Bring in Suno stems, mute the AI voice, set starting volumes.</p></a>
+    <a class="card link" href="#record"><span class="num">2</span><h3>Record &amp; polish</h3><p>iPhone mic tips + a starter vocal chain.</p></a>
+    <a class="card link" href="#mix"><span class="num">3</span><h3>Mix check</h3><p>Upload your exports and get plain-words feedback.</p></a>
+    <a class="card link" href="#compare"><span class="num">4</span><h3>Compare to a song you love</h3><p>See where your mix is different.</p></a>
+    <a class="card link" href="#layers"><span class="num">5</span><h3>Layering coach</h3><p>Paste lyrics and see where doubles, adlibs &amp; harmonies go.</p></a>
+    <a class="card link" href="#finish"><span class="num">6</span><h3>Finish</h3><p>BandLab mastering + exporting.</p></a>
+  </div>
+
+  <div class="note privacy">🔒 <b>Your music stays on your phone.</b> The Mix Check and Compare tools work inside your browser. Nothing is uploaded anywhere, not even to me.</div>
+
+  <div class="note">
+    <b>About the BandLab steps.</b> I checked BandLab's official help pages and blog for the menu names. Look for these two tags:
+    <ul class="plain">
+      <li><span class="badge ok">✓ BandLab help</span> means it matches BandLab's own pages.</li>
+      <li><span class="badge unsure">? check your app</span> means I couldn't confirm the exact name, so I'm telling you instead of guessing.</li>
+    </ul>
+    BandLab updates its app often, so a button might move a little. The effect names usually stay the same.
+  </div>
+
+  <h2>Words you'll see (in plain English)</h2>
+  <dl class="gloss">
+    <dt>dB</dt><dd>A step of volume. 1 dB is a tiny change, 3 dB is noticeable, 6 dB is a lot.</dd>
+    <dt>LUFS</dt><dd>A "how loud does this feel" score. Numbers are negative: −8 is louder than −14.</dd>
+    <dt>Stems</dt><dd>The separate pieces of a song (vocals, drums, bass, music) as their own files.</dd>
+    <dt>Mix</dt><dd>Balancing all the pieces so they sound good together.</dd>
+    <dt>Master</dt><dd>The final polish that makes the whole song loud and even, like real releases.</dd>
+    <dt>EQ</dt><dd>Tone control. Turn certain parts of the sound up or down (bass, middle, treble).</dd>
+    <dt>Hz</dt><dd>How low or high a sound is. Low numbers = bass (60 Hz), high numbers = sparkle (10,000 Hz).</dd>
+    <dt>Compressor</dt><dd>An automatic volume rider. It turns your loudest moments down so soft and loud lines are closer.</dd>
+    <dt>Reverb</dt><dd>The sound of a room around your voice. A little makes it smooth, too much makes it far away.</dd>
+    <dt>Pan</dt><dd>Placing a sound left, center or right.</dd>
+    <dt>Double</dt><dd>Singing the same line again exactly the same, stacked under the lead to make it thicker.</dd>
+    <dt>Adlib</dt><dd>Little extra words or runs in the gaps ("yeah", "oh-oh", "uh-huh").</dd>
+  </dl>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist" class="page">
+  <h1>Song checklist</h1>
+  <p>Tick things off as you go. Your ticks save on this phone, so come back anytime.</p>
+  <label class="field">Song name <input id="songName" type="text" placeholder="e.g. Late Night Call" autocomplete="off"></label>
+  <div class="progress"><div id="progBar"></div></div>
+  <p id="progText" class="small"></p>
+  <div id="checkWrap"></div>
+  <button class="btn ghost" id="resetChecklist">Start a new song (clear ticks)</button>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section id="setup" class="page">
+  <h1>1 · Stem setup</h1>
+  <p>Goal: get the beat into BandLab, get rid of the AI voice, and set volumes so there's room for <b>you</b>.</p>
+
+  <h2>A. Get your stems from Suno</h2>
+  <ol class="steps">
+    <li>Open <b>suno.com</b> in Safari on your iPhone and sign in.</li>
+    <li>Go to your <b>Library</b> and find the song.</li>
+    <li>Tap the <b>⋯</b> (More Actions) button and choose <b>Get Stems</b>.</li>
+    <li>Pick a split:
+      <ul>
+        <li><b>Vocals + Instrumental</b> (2 files). Easiest, and good for beginners.</li>
+        <li><b>12 stems</b> (drums, bass, keys, etc. separately). More control, more tracks to manage.</li>
+      </ul></li>
+    <li>Download each stem as <b>WAV</b> (best quality). If you see <b>Tempo-Locked WAV</b>, that one keeps the stems lined up to the beat grid, which is handy.</li>
+    <li>When Safari asks, save them. They go into the <b>Files</b> app → <b>Downloads</b>. Make a folder for the song so it's easy to find.</li>
+  </ol>
+  <p class="note small"><span class="badge unsure">? check your account</span> Suno's menus differ a little between plans and app versions, and some split types are only on paid plans. If you don't see "Get Stems", look under the song's ⋯ menu or in Suno Studio's <b>Edit</b> menu.</p>
+  <p class="small">Using a single beat file you found instead? Same idea: save it to <b>Files</b> and skip to step B. Only use beats you're allowed to use, especially if you'll release the song.</p>
+
+  <h2>B. Bring them into BandLab</h2>
+  <ol class="steps">
+    <li>Open the BandLab app and start a new project. <span class="badge unsure">? check your app</span> The Create / + button at the bottom has moved between versions. Look for something like "Start a new project" or "Studio".</li>
+    <li>In the Studio, add a track with <b>+</b>, then choose <b>Import Track</b>. <span class="badge ok">✓ BandLab help</span></li>
+    <li>Pick a stem from <b>Files → Downloads</b> (or your song folder). BandLab on iPhone opens WAV, MP3, M4A and AAC. <span class="badge ok">✓ BandLab help</span></li>
+    <li>Repeat for each stem, one per track.</li>
+    <li>Make sure all stems start at the same spot, the very beginning. If one is off, drag it to the left so it lines up with the others.</li>
+    <li>Rename each track (tap the track name) to "Drums", "Bass", "AI vocal" and so on, so you don't get lost later. <span class="badge unsure">? check your app</span></li>
+  </ol>
+
+  <h2>C. Mute the AI vocal</h2>
+  <ol class="steps">
+    <li>Tap the <b>slider icon</b> in the bottom-left. That's <b>Mix View</b>. <span class="badge ok">✓ BandLab help</span></li>
+    <li>On the <b>vocal</b> stem, tap <b>M</b> (mute).</li>
+    <li>Keep it muted rather than deleting it. It's a great "guide singer" for learning the melody. Unmute it while you practice, then mute it to record.</li>
+  </ol>
+
+  <h2>D. Starting volumes (the big secret)</h2>
+  <p>Most beginners leave the beat at full volume, then their voice has to fight it. <b>Turn the beat down first</b> to make a space for your voice.</p>
+  <table class="vol">
+    <thead><tr><th>Track</th><th>Start the slider at</th></tr></thead>
+    <tbody>
+      <tr><td><b>Your lead vocal</b></td><td class="gold">0 dB (leave it)</td></tr>
+      <tr><td>Full instrumental (one beat file or Suno "Instrumental")</td><td>−6 dB</td></tr>
+      <tr><td>Drums</td><td>−6 dB</td></tr>
+      <tr><td>Bass / 808</td><td>−8 dB</td></tr>
+      <tr><td>Keys, guitar, synths, "other"</td><td>−10 dB</td></tr>
+      <tr><td>Backing vocals / choir from Suno (if you keep them)</td><td>−14 dB, or mute</td></tr>
+      <tr><td>AI lead vocal</td><td>Muted</td></tr>
+      <tr><td>Master volume (under the tracks)</td><td>Leave at 0, pull down if the meter goes red</td></tr>
+    </tbody>
+  </table>
+  <p class="small">These are <b>starting points</b>, not rules. After recording, use the Mix Check tool to fine-tune. Double-tap any slider to reset it to 0.0 dB. <span class="badge ok">✓ BandLab help</span></p>
+  <div class="listen"><b>🎧 Listen for:</b> play the busiest part of the beat (usually the chorus). It should still sound exciting, but feel like it's leaving a gap in the middle for a voice. If it feels like it's shouting at you, pull everything down another 2 dB.</div>
+  <a class="btn" href="#record">Next: Record →</a>
+</section>
+
+<!-- ================= RECORD ================= -->
+<section id="record" class="page">
+  <h1>2 · Record &amp; polish your vocal</h1>
+  <h2>Recording with your iPhone mic</h2>
+  <ol class="steps">
+    <li><b>Wired earbuds in, always.</b> You hear the beat and the mic only hears you. Bluetooth adds a delay, and BandLab says not to use Bluetooth for recording. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Find a "dead" room.</b> A closet full of clothes is a free vocal booth. Soft stuff stops your voice bouncing off walls, and that echo is a big reason home vocals don't blend.</li>
+    <li><b>A hand-span away.</b> Hold the phone's bottom mic about 6–8 inches from your mouth, a little off to the side so P and B sounds don't pop.</li>
+    <li><b>Same spot every time.</b> If you move closer or further between takes, your voice will change tone and volume. That makes mixing harder.</li>
+    <li><b>Phone on Do Not Disturb</b>, fans and AC off.</li>
+    <li><b>Watch the level.</b> Your loudest note should never hit red. If it does, back up a little. Distortion can't be fixed later.</li>
+    <li><b>Record a few takes</b> of each section. You'll pick the best one.</li>
+  </ol>
+  <p class="small">If your voice sounds late against the beat after recording, BandLab has a <b>Latency Test</b> under <b>Tools</b>. Unplug your earbuds and turn monitoring off first. You can also slide a take: tap the recording, then <b>⋯</b> → <b>Shift</b>. <span class="badge ok">✓ BandLab help</span></p>
+
+  <h2 id="polish">Polish: a starter vocal chain for R&amp;B</h2>
+  <p>"Effects" are tools that change how your voice sounds. Add them in this order on your lead vocal track: tap the <b>Fx</b> pill → <b>+ Create New Preset</b>, then add them one by one. <span class="badge ok">✓ BandLab help</span></p>
+  <div id="chain"></div>
+  <p class="note small">💡 BandLab also has ready-made vocal presets in the Fx list. Feel free to try them, but turn them down if they sound over the top. I couldn't find an official list of the mobile vocal preset names, so I'm not naming specific ones. <span class="badge unsure">? check your app</span></p>
+  <p class="small">Your custom chain can be saved as your own preset and reused on every song. <span class="badge ok">✓ BandLab blog</span></p>
+  <a class="btn" href="#mix">Next: Mix Check →</a>
+</section>
+
+<!-- ================= MIX CHECK ================= -->
+<section id="mix" class="page">
+  <h1>3 · Mix check</h1>
+  <p>Give me your exports and I'll tell you what's going on, in plain words, with BandLab steps for each fix. 🔒 Nothing leaves your phone.</p>
+
+  <details class="how">
+    <summary>How do I export these from BandLab? (tap me)</summary>
+    <p>The surest way to get each part <i>with</i> your effects and volume settings:</p>
+    <ol class="steps">
+      <li><b>Vocal export:</b> in Mix View, <b>mute every beat track</b> (only your vocals playing). Save the project, then go to your <b>Library</b>, open the project and tap <b>Download</b> (or the <b>⋯</b> menu) on the newest version. <span class="badge ok">✓ BandLab help</span></li>
+      <li><b>Beat export:</b> unmute the beat, <b>mute your vocals</b>, save, and download again.</li>
+      <li><b>Full mix:</b> unmute everything, save, and download one more time.</li>
+      <li>When the share sheet pops up, choose <b>Save to Files</b> and name them clearly (song-vocal, song-beat, song-mix). If you don't see Save to Files, BandLab's help suggests a file app like Dropbox or Google Drive.</li>
+    </ol>
+    <p class="small">There's also a per-track export (track <b>⋯</b> → Export as M4A/WAV) <span class="badge ok">✓ BandLab help</span>, but I couldn't confirm whether it includes your effects and slider settings. So the mute-and-download way above is safer. <span class="badge unsure">? check your app</span> Downloads on iPhone come out as <b>M4A</b>, which works fine here.</p>
+    <p class="small"><b>Don't forget to unmute everything afterwards!</b></p>
+  </details>
+
+  <div class="uploads">
+    <label class="up"><span>🎤 My vocal export <small>(beat muted)</small></span><input type="file" id="fVocal" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+    <label class="up"><span>🥁 My beat export <small>(vocals muted)</small></span><input type="file" id="fBeat" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+    <label class="up"><span>🎧 My full mix <small>(everything on)</small></span><input type="file" id="fMix" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+  </div>
+  <p class="small">You can check just one or two. Vocal + beat together gives the best "too quiet / too loud" answer.</p>
+  <button class="btn big" id="runMix">Check my mix</button>
+  <div id="mixStatus" class="status" aria-live="polite"></div>
+  <div id="mixResults"></div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare" class="page">
+  <h1>4 · Compare to a song you love</h1>
+  <p>Pick a finished song in a similar style (an R&amp;B song you wish yours sounded like) and your full mix. I'll show where they differ.</p>
+  <p class="small">You need the reference as a file in your Files app (a song you bought or own, as MP3, M4A or WAV). Songs from Spotify or Apple Music subscriptions can't be opened as files. Again, nothing gets uploaded.</p>
+  <div class="uploads">
+    <label class="up"><span>💜 Song I love (reference)</span><input type="file" id="fRef" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+    <label class="up"><span>🎧 My full mix</span><input type="file" id="fMine" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+  </div>
+  <button class="btn big" id="runCompare">Compare</button>
+  <div id="cmpStatus" class="status" aria-live="polite"></div>
+  <div id="cmpResults"></div>
+  <p class="note small">💡 BandLab also has <b>Reference Mastering</b>, which matches your master to a song you upload. BandLab's help says it's for BandLab Max members. <span class="badge ok">✓ BandLab help</span></p>
+</section>
+
+<!-- ================= LAYERS ================= -->
+<section id="layers" class="page">
+  <h1>5 · Layering coach</h1>
+  <p>Paste your lyrics and I'll mark where <span class="chip dbl">doubles</span>, <span class="chip adl">adlibs</span> and <span class="chip har">harmonies</span> usually go in R&amp;B. Label sections like <b>[Verse]</b>, <b>[Chorus]</b>, <b>[Bridge]</b> (the way Suno does) for the best results. If you don't, I'll guess the chorus from repeated lines.</p>
+  <textarea id="lyrics" rows="12" placeholder="[Verse 1]
+I been waiting by the phone all night
+...
+
+[Chorus]
+Say my name like you mean it
+..."></textarea>
+  <div class="row"><button class="btn big" id="runLayers">Mark my lyrics</button><button class="btn ghost" id="sampleLyrics">Try an example</button></div>
+  <div id="layerResults"></div>
+
+  <h2>How to record layers in BandLab</h2>
+  <ol class="steps">
+    <li><b>New track for every layer.</b> Tap <b>+</b> to add a new voice track for each double, harmony and adlib pass. Don't record on top of your lead. Name them "Double L", "Double R", "Harm", "Adlibs". <span class="badge unsure">? renaming, check your app</span></li>
+    <li><b>Doubles:</b> sing the line <i>exactly</i> like the lead: same words, same timing, same breaths. Record two. Cut off the endings of words (especially S sounds) a little early so they don't stack into a hiss.</li>
+    <li><b>Pan</b> the two doubles, one about 30% left and one about 30% right, in Mix View. Lead stays center. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Volume:</b> doubles about <b>−8 dB</b> under the lead, harmonies <b>−8 to −10 dB</b>, adlibs <b>−6 dB</b>. You should <i>feel</i> them more than hear them.</li>
+    <li><b>Harmonies:</b> the easiest is to sing the same line a few notes higher (or lower), following the melody's shape. Hum it along with the lead a few times first. BandLab has an <b>AI Harmonizer</b> that can help, but I'm not sure if it's free or on mobile. <span class="badge unsure">? check your app</span></li>
+    <li><b>Adlibs:</b> give them more reverb than the lead and pan them to the sides so they feel like they're floating around you.</li>
+    <li><b>Same chain, less of it:</b> put the same EQ and DeEsser on your layers, but less brightness, so the lead stays on top.</li>
+  </ol>
+</section>
+
+<!-- ================= FINISH ================= -->
+<section id="finish" class="page">
+  <h1>6 · Finish: master &amp; export</h1>
+  <h2>Before you master</h2>
+  <ol class="steps">
+    <li>Run the <a href="#mix">Mix Check</a> one more time and fix anything red.</li>
+    <li>In Mix View, make sure the master meter <b>never hits red</b>. If it does, pull the <b>master volume</b> (under the tracks) down 2–3 dB. Mastering needs a little room to work. <span class="badge ok">✓ BandLab help</span></li>
+    <li>Unmute anything you muted for exports, and keep the AI vocal muted.</li>
+    <li>Save the project.</li>
+  </ol>
+
+  <h2>Mastering in BandLab (iPhone)</h2>
+  <p>BandLab's help describes two ways in: <span class="badge ok">✓ BandLab help</span></p>
+  <ul class="plain bullets">
+    <li><b>From the Studio:</b> tap <b>+</b> (like you're adding a track), scroll to the bottom, and under <b>Tools</b> choose <b>Mastering</b>.</li>
+    <li><b>From your Library:</b> open the project, tap <b>⋯</b> on the version you want, and choose <b>Edit Mastering</b>.</li>
+  </ul>
+  <ol class="steps">
+    <li>Pick a preset. Free: <b>Universal, Fire, Clarity, Tape</b>. Members also get Natural, Spatial, Cinematic and Punch. <span class="badge ok">✓ BandLab help</span></li>
+    <li>Start with <b>Universal</b>, then try each free one. Use the before/after to compare. Pick the one where <b>your voice sounds clearest</b> and the beat still bumps. Don't just pick the loudest.</li>
+    <li><b>Input Gain</b> pushes more level into the master. Raise it a little if it's still quiet next to real songs. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Intensity</b> (Light / Normal / Heavy) is for members. Start on Normal, and use Light if it sounds squashed. <span class="badge ok">✓ BandLab help</span></li>
+    <li>Tap <b>Apply</b> / save.</li>
+    <li>Optional: download the master and run it through <a href="#mix">Mix Check</a> as the "full mix". Aim for loudness around <b>−11 to −8 LUFS</b>.</li>
+  </ol>
+  <p class="small">Mastering EQ and Reference Matching exist too, but BandLab's help lists them as Max-only. <span class="badge ok">✓ BandLab help</span></p>
+  <div class="listen"><b>🎧 Listen for:</b> play your master and a favorite R&amp;B song back to back at the same phone volume. Is yours about as loud? Can you hear every word? Is the bass about as strong? Then check on the phone speaker and in the car.</div>
+
+  <h2>Exporting your final song</h2>
+  <ol class="steps">
+    <li>Go to your <b>Library</b> and open the project.</li>
+    <li>Tap <b>Download</b> on the mastered version (or use the <b>⋯</b> menu). <span class="badge ok">✓ BandLab help</span></li>
+    <li>Choose <b>Save to Files</b> and name it something like <i>Song Name – Master</i>.</li>
+  </ol>
+  <h3>Where it's going</h3>
+  <ul class="plain bullets">
+    <li><b>Spotify / Apple Music:</b> distributors usually want a <b>WAV</b> file. BandLab's help lists <b>M4A</b> as the mixdown download format on iPhone. <span class="badge unsure">? check</span> BandLab's website on your Mac may offer WAV downloads, but I couldn't confirm the current options. Check your distributor's rules before uploading. Spotify turns songs to about −14 LUFS, so you don't need to go crazy loud.</li>
+    <li><b>TikTok / Instagram:</b> M4A is fine. These apps also turn loud songs down a bit. Make sure the hook is clear and strong in the first seconds of your clip.</li>
+    <li><b>Your artist site:</b> sites usually play your file as-is, with no volume matching. So your master should be about as loud as real releases (around −11 to −8 LUFS) or it'll sound weak next to them.</li>
+  </ul>
+  <p class="small">Mobile can't export just one section of a project, so export the whole song and trim clips somewhere else. <span class="badge ok">✓ BandLab help</span></p>
+</section>
+
+<!-- ================= MAC ================= -->
+<section id="mac" class="page">
+  <h1>Recording on your Mac (for later)</h1>
+  <p>Using an external mic on your Mac can sound much better than a phone. That "wocky" feeling you got is called <b>latency</b>: a delay between when you sing and when you hear yourself or the recording lands. Here's how to tame it.</p>
+  <ol class="steps">
+    <li><b>Wired headphones only.</b> Bluetooth/AirPods add a big delay. BandLab recommends wired, and an audio interface (a little box your mic plugs into) is the most common fix. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Run BandLab's latency test.</b> On the web Studio, BandLab's blog says to open the <b>gear (settings) menu → Latency correction</b>, unplug headphones, and run the test. If it's still off, the help page mentions a manual setting under <b>Latency Fix → Advanced</b>. <span class="badge unsure">? check, names differ between pages</span></li>
+    <li><b>Turn off heavy effects while recording</b>, like pitch correction (AutoPitch) and big reverbs. They add delay. Turn them back on after. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Audio Safe Mode</b> helps stop crackles but can add a little delay. Try with it off if recording feels late. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Pick the right mic</b> in Studio settings, and allow microphone access for your browser. <span class="badge ok">✓ BandLab help</span></li>
+    <li><b>Fix it after:</b> if a take lands a bit late, tap it, then ⋯ → <b>Shift</b> and slide it until it lines up with the beat. <span class="badge ok">✓ BandLab help</span></li>
+    <li>Close other tabs and apps while recording. A busy computer = more delay.</li>
+  </ol>
+  <p class="small">The good news: everything else on this page (stem setup, mix check, layering, mastering) works the same no matter where you record.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Made for you with 💜 · Runs fully in your browser, so your songs never leave your device.</p>
+  <p class="small">Sources: <a href="https://help.bandlab.com/hc/en-us" target="_blank" rel="noopener">BandLab Help Center</a> · <a href="https://blog.bandlab.com/" target="_blank" rel="noopener">BandLab Blog</a> · <a href="https://help.suno.com/" target="_blank" rel="noopener">Suno Help</a>. BandLab and Suno are their own companies. This is an unofficial helper.</p>
+</footer>
+
+<script src="js/audio.js"></script>
+<script src="js/advice.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
