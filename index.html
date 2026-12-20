@@ -22,10 +22,11 @@
   <a href="#checklist">Checklist</a>
   <a href="#setup">1 · Setup</a>
   <a href="#record">2 · Record</a>
-  <a href="#mix">3 · Mix Check</a>
-  <a href="#compare">4 · Compare</a>
-  <a href="#layers">5 · Layering</a>
-  <a href="#finish">6 · Finish</a>
+  <a href="#guide">3 · Guide Compare</a>
+  <a href="#mix">4 · Mix Check</a>
+  <a href="#compare">5 · Compare</a>
+  <a href="#layers">6 · Layering</a>
+  <a href="#finish">7 · Finish</a>
   <a href="#mac">Mac (later)</a>
 </nav>
 
@@ -42,10 +43,11 @@
     <a class="card link" href="#checklist"><span class="num">✓</span><h3>Song checklist</h3><p>Always know what's next.</p></a>
     <a class="card link" href="#setup"><span class="num">1</span><h3>Stem setup</h3><p>Bring in Suno stems, mute the AI voice, set starting volumes.</p></a>
     <a class="card link" href="#record"><span class="num">2</span><h3>Record &amp; polish</h3><p>iPhone mic tips + a starter vocal chain.</p></a>
-    <a class="card link" href="#mix"><span class="num">3</span><h3>Mix check</h3><p>Upload your exports and get plain-words feedback.</p></a>
-    <a class="card link" href="#compare"><span class="num">4</span><h3>Compare to a song you love</h3><p>See where your mix is different.</p></a>
-    <a class="card link" href="#layers"><span class="num">5</span><h3>Layering coach</h3><p>Paste lyrics and see where doubles, adlibs &amp; harmonies go.</p></a>
-    <a class="card link" href="#finish"><span class="num">6</span><h3>Finish</h3><p>BandLab mastering + exporting.</p></a>
+    <a class="card link" href="#guide"><span class="num">3</span><h3>Guide vocal compare</h3><p>See where your take differs from the Suno AI vocal: timing, notes, adlibs, harmonies.</p></a>
+    <a class="card link" href="#mix"><span class="num">4</span><h3>Mix check</h3><p>Upload your exports and get plain-words feedback.</p></a>
+    <a class="card link" href="#compare"><span class="num">5</span><h3>Compare to a song you love</h3><p>See where your mix is different.</p></a>
+    <a class="card link" href="#layers"><span class="num">6</span><h3>Layering coach</h3><p>Paste lyrics and see where doubles, adlibs &amp; harmonies go.</p></a>
+    <a class="card link" href="#finish"><span class="num">7</span><h3>Finish</h3><p>BandLab mastering + exporting.</p></a>
   </div>
 
   <div class="note privacy">🔒 <b>Your music stays on your phone.</b> The Mix Check and Compare tools work inside your browser. Nothing is uploaded anywhere, not even to me.</div>
@@ -165,12 +167,39 @@
   <div id="chain"></div>
   <p class="note small">💡 BandLab also has ready-made vocal presets in the Fx list. Feel free to try them, but turn them down if they sound over the top. I couldn't find an official list of the mobile vocal preset names, so I'm not naming specific ones. <span class="badge unsure">? check your app</span></p>
   <p class="small">Your custom chain can be saved as your own preset and reused on every song. <span class="badge ok">✓ BandLab blog</span></p>
+  <a class="btn" href="#guide">Next: Guide Compare →</a>
+</section>
+
+<!-- ================= GUIDE COMPARE ================= -->
+<section id="guide" class="page">
+  <h1>3 · Guide vocal compare</h1>
+  <p>Upload the <b>Suno AI vocal stem</b> (your guide) and <b>your vocal take</b>. I'll show where your timing or notes differ from the guide, and where it has adlibs, lines or harmonies you didn't sing.</p>
+  <p class="note small">💜 These are <b>differences, not mistakes</b>. If you changed a melody on purpose, that's you making the song yours. Use this to find spots you might want to fix and skip the rest.</p>
+
+  <details class="how">
+    <summary>Which files do I use? (tap me)</summary>
+    <ol class="steps">
+      <li><b>The guide:</b> the Suno <b>vocal stem</b> you downloaded (it's in Files → Downloads, or your song folder). Use the file straight from Suno. No need to export it from BandLab.</li>
+      <li><b>Your take:</b> in BandLab's Mix View, mute everything except your <b>lead vocal</b>: beat, AI vocal, doubles and adlibs all muted. Save, then in your <b>Library</b> open the project and tap <b>Download</b>, then <b>Save to Files</b>. <span class="badge ok">✓ BandLab help</span></li>
+      <li>Both files need to start at the song's beginning. They will if the Suno stems sit at the very start of your BandLab project. If one is a little off, I line them up automatically (up to 3 seconds).</li>
+    </ol>
+    <p class="small">Just your lead works best. If your doubles or harmonies are in the file, I can't tell which voice is which.</p>
+  </details>
+
+  <div class="uploads">
+    <label class="up"><span>🤖 Suno AI vocal stem <small>(the guide)</small></span><input type="file" id="fGuide" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+    <label class="up"><span>🎤 My vocal take <small>(lead only)</small></span><input type="file" id="fTake" accept="audio/*,.m4a,.wav,.mp3,.aac"><em class="fname"></em></label>
+  </div>
+  <button class="btn big" id="runGuide">Compare my take to the guide</button>
+  <div id="guideStatus" class="status" aria-live="polite"></div>
+  <div id="guideResults"></div>
+  <p class="small">🔒 Like everything here, this runs on your phone and nothing is uploaded. The "Hear" buttons play from the files you picked. A full song can take 20–40 seconds to check on a phone.</p>
   <a class="btn" href="#mix">Next: Mix Check →</a>
 </section>
 
 <!-- ================= MIX CHECK ================= -->
 <section id="mix" class="page">
-  <h1>3 · Mix check</h1>
+  <h1>4 · Mix check</h1>
   <p>Give me your exports and I'll tell you what's going on, in plain words, with BandLab steps for each fix. 🔒 Nothing leaves your phone.</p>
 
   <details class="how">
@@ -199,7 +228,7 @@
 
 <!-- ================= COMPARE ================= -->
 <section id="compare" class="page">
-  <h1>4 · Compare to a song you love</h1>
+  <h1>5 · Compare to a song you love</h1>
   <p>Pick a finished song in a similar style (an R&amp;B song you wish yours sounded like) and your full mix. I'll show where they differ.</p>
   <p class="small">You need the reference as a file in your Files app (a song you bought or own, as MP3, M4A or WAV). Songs from Spotify or Apple Music subscriptions can't be opened as files. Again, nothing gets uploaded.</p>
   <div class="uploads">
@@ -214,7 +243,7 @@
 
 <!-- ================= LAYERS ================= -->
 <section id="layers" class="page">
-  <h1>5 · Layering coach</h1>
+  <h1>6 · Layering coach</h1>
   <p>Paste your lyrics and I'll mark where <span class="chip dbl">doubles</span>, <span class="chip adl">adlibs</span> and <span class="chip har">harmonies</span> usually go in R&amp;B. Label sections like <b>[Verse]</b>, <b>[Chorus]</b>, <b>[Bridge]</b> (the way Suno does) for the best results. If you don't, I'll guess the chorus from repeated lines.</p>
   <textarea id="lyrics" rows="12" placeholder="[Verse 1]
 I been waiting by the phone all night
@@ -240,7 +269,7 @@ Say my name like you mean it
 
 <!-- ================= FINISH ================= -->
 <section id="finish" class="page">
-  <h1>6 · Finish: master &amp; export</h1>
+  <h1>7 · Finish: master &amp; export</h1>
   <h2>Before you master</h2>
   <ol class="steps">
     <li>Run the <a href="#mix">Mix Check</a> one more time and fix anything red.</li>
@@ -307,6 +336,7 @@ Say my name like you mean it
 <script src="js/audio.js"></script>
 <script src="js/advice.js"></script>
 <script src="js/layers.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

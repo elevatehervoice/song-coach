@@ -34,6 +34,7 @@
       ['Closet / soft room, wired earbuds, Do Not Disturb on', 'record'],
       ['Record the lead vocal (a few takes per section)', 'record'],
       ['Pick your best takes and delete the rest', 'record'],
+      ['Compare your take to the Suno guide vocal and fix the spots you care about', 'guide'],
       ['Paste lyrics into the Layering coach', 'layers'],
       ['Record doubles on the chorus', 'layers'],
       ['Record harmonies (last chorus + hook line)', 'layers'],
@@ -66,7 +67,7 @@
     for (const [group, items] of STEPS) {
       html += `<div class="cgroup"><h3>${group}</h3>`;
       for (const [text, link] of items) {
-        const id = 's' + i++, on = !!ticks[id];
+        i++; const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), on = !!ticks[id];
         total++; if (on) done++;
         const isNext = !on && !nextShown; if (isNext) nextShown = true;
         html += `<label class="citem${on ? ' done' : ''}${isNext ? ' next' : ''}"><input type="checkbox" data-id="${id}"${on ? ' checked' : ''}><span>${text}${isNext ? ' <em class="chip gold">next</em>' : ''}</span><a href="#${link}" class="go" aria-label="How to">How →</a></label>`;

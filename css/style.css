@@ -184,3 +184,23 @@ footer { text-align: center; padding: 26px 16px calc(30px + env(safe-area-inset-
   .ltext { flex: 1; }
   .ltags { margin: 0; text-align: right; }
 }
+
+/* guide compare */
+.chip.tim { background: #2d4a7a; color: #fff; }
+.chip.pit { background: rgba(227, 179, 65, .2); color: var(--gold-l); border: 1px solid var(--gold); }
+.chip.not { background: #8a6a1f; color: #fff; }
+.chip.lin { background: #7a2d3f; color: #fff; }
+.chip.ext { background: #2b2236; color: var(--muted); border: 1px solid var(--line); }
+.summary { margin: 14px 0 6px; }
+.scrollx { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r); border: 1px solid var(--line); margin-top: 8px; }
+.scrollx canvas { display: block; }
+.gspot { position: relative; padding-top: 12px; }
+.gspot.gs-timing { border-left-color: var(--blue); }
+.gspot.gs-pitch, .gspot.gs-note { border-left-color: var(--gold); }
+.gspot.gs-adlib { border-left-color: var(--purple-l); }
+.gspot.gs-line { border-left-color: var(--red); }
+.gspot.gs-harmony { border-left-color: var(--green); }
+.gspot.gs-extra { border-left-color: var(--muted); }
+.gtime { float: right; font-weight: 800; font-size: 1.15rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+.btn.sm { padding: 8px 12px; font-size: .9rem; margin-top: 4px; }
+.hear { margin: 4px 0 6px; }
