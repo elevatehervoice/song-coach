@@ -226,3 +226,7 @@ table.mini { font-size: .82rem; margin: 6px 0; }
 table.mini th, table.mini td { padding: 5px 6px; text-align: center; white-space: nowrap; }
 table.mini th { text-align: left; }
 .tablewrap { overflow-x: auto; max-width: 100%; }
+table.knobs { font-size: .84rem; margin: 6px 0 10px; }
+table.knobs td, table.knobs th { padding: 7px 8px; vertical-align: top; }
+table.knobs td:last-child { white-space: normal; font-weight: 400; color: var(--muted); }
+table.knobs td:nth-child(2) { white-space: normal; color: var(--gold-l); }

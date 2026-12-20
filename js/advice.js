@@ -15,10 +15,21 @@
     return `<div class="gb${v < 0 ? ' cut' : v > 0 ? ' boost' : ''}"><span class="gv">${v > 0 ? '+' : ''}${v}</span><span class="gbar"><i style="height:${hgt}%;${v >= 0 ? 'bottom' : 'top'}:50%"></i></span><span class="gl">${b}</span></div>`;
   }).join('')}</div><span class="small">Numbers are dB. Gold = turn up, purple = turn down. Leave <b>Level</b> at 0.</span>`;
   const GNOTE = ['you', 'Graphic EQ is free and has sliders at 100, 200, 400, 800, 1.6k, 3.2k and 6.4k Hz, plus Level (the EQ\'s overall volume). You checked this in your app.'];
-  const DELAY_TABLE = `<b>Time</b>: set it to a quarter note, one echo per beat. If it shows note values, pick <b>1/4</b>. If it shows milliseconds, use your song's tempo (BPM):
+  const DELAY_TABLE = `Set each knob like this:
+    <div class="tablewrap"><table class="vol knobs">
+      <tr><th>Knob</th><th>Start at</th><th>What it does</th></tr>
+      <tr><td><b>Time</b> (Hz)</td><td>Your BPM ÷ 60<br><small>(see below)</small></td><td>How often the echo repeats. In Hz, a <i>smaller</i> number = a longer gap between echoes.</td></tr>
+      <tr><td><b>High pass</b> (Hz)</td><td>300</td><td>Cuts the low end out of the echo, so it doesn\'t muddy your voice.</td></tr>
+      <tr><td><b>Low pass</b> (Hz)</td><td>5000</td><td>Cuts the sharp highs out of the echo, so the S sounds don\'t repeat.</td></tr>
+      <tr><td><b>Feedback</b> (%)</td><td>20%</td><td>How many repeats. 20% ≈ 1–2 soft repeats. Higher = more repeats.</td></tr>
+      <tr><td><b>Dry level</b></td><td>Leave as it is</td><td>Your normal voice.</td></tr>
+      <tr><td><b>Wet level</b></td><td>About ¼ of the Dry number</td><td>How loud the echo is. Keep it well below Dry. (If Dry shows 100, try Wet about 20–25.)</td></tr>
+      <tr><td><b>Volume</b> (dB)</td><td>0 dB</td><td>Overall level of the effect. Leave it at 0.</td></tr>
+    </table></div>
+    <b>Time in Hz for one echo per beat</b> (your song's BPM ÷ 60):
     <div class="tablewrap"><table class="vol mini"><tr><th>BPM</th><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr>
-    <tr><th>ms</th><td>1000</td><td>857</td><td>750</td><td>667</td><td>600</td></tr></table></div>
-    <span class="small">Other tempos: 60,000 ÷ BPM = ms. For a shorter echo, use half that number (an eighth note).</span>`;
+    <tr><th>Hz</th><td>1.00</td><td>1.17</td><td>1.33</td><td>1.50</td><td>1.67</td></tr></table></div>
+    <span class="small">Other tempos: BPM ÷ 60 = Hz. For faster echoes (two per beat), double the number. Don\'t know your BPM? Your BandLab project shows the tempo at the top of the Studio. If it doesn\'t match the beat, just turn Time until the echoes feel in time with the drums.</span>`;
 
   const FIXES = {
     vocal_quiet: {
@@ -255,15 +266,13 @@
           '<b>Size</b> (%): how big the room sounds. Bigger = longer tail.',
           '<b>Tone</b> (%): how bright the reverb is. Lower keeps it warm and stops the S sounds from fizzing.'],
           start: 'Lead vocal: Mix 15%, Size 45%, Tone 40%. Adlibs and harmonies: Mix 25–30%.' },
-        { label: '🆓 Free: D-Delay (optional echo)', steps: ['Add <b>D-Delay</b> after the reverb. It repeats your voice softly to make it feel bigger.', DELAY_TABLE,
-          '<b>Feedback</b> (%) = how many repeats. <b>High pass</b> / <b>Low pass</b> (Hz) trim the echo\'s lows and highs so it doesn\'t clutter your words.',
-          '<b>Dry level</b> = your normal voice (leave it as is). <b>Wet level</b> = the echo. Keep it much lower than Dry. <b>Volume</b> (dB) = overall level, leave at 0.'],
-          start: 'Time = quarter note (see table), Feedback 20%, High pass 300 Hz, Low pass 5,000 Hz, Wet level about ¼ of the Dry level, Volume 0 dB.' },
+        { label: '🆓 Free: D-Delay (optional echo)', steps: ['Add <b>D-Delay</b> after the reverb. It repeats your voice softly to make it feel bigger.', DELAY_TABLE],
+          start: 'Time = BPM ÷ 60 (1.33 Hz at 80 BPM), High pass 300 Hz, Low pass 5,000 Hz, Feedback 20%, Dry as is, Wet about ¼ of Dry, Volume 0 dB.' },
         { label: '💎 Members: Vocal Verb', member: true, steps: [FX('lead vocal'), NEW, 'Add <b>Vocal Verb</b> (a reverb made for vocals) and turn on <b>ducking</b>, so the reverb steps back while you sing and blooms in the gaps.'],
           start: 'Vocal Verb Mix around 15–20%.' },
       ],
       listen: 'Your voice should feel smooth and part of the beat, not dry and "pasted on". If the words get blurry or far away, lower the reverb Mix or the delay Wet level. A good test: you should miss the effect when you turn it off, but not really notice it when it\'s on.',
-      notes: [['you', 'Studio Reverb (Mix, Tone, Size in %) and D-Delay (Time, High pass, Low pass, Feedback, Dry level, Wet level, Volume) match what you see in your app.'], ['?', 'I\'m not sure if D-Delay\'s Time shows milliseconds or note values (like 1/4). The table covers both.']],
+      notes: [['you', 'Studio Reverb (Mix, Tone, Size in %) and D-Delay (Time, High pass and Low pass in Hz, Feedback in %, Dry and Wet level as plain numbers, Volume in dB) match what you see in your app.'], ['?', 'Dry and Wet level are plain numbers, and I don\'t know their full range. Treat "¼ of Dry" as a starting point and adjust by ear.']],
     },
   };
 
