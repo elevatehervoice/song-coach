@@ -45,7 +45,6 @@
       ['Pan doubles/adlibs left and right, turn them under the lead', 'layers'],
       ['Export vocal, beat and full mix', 'mix'],
       ['Run Mix Check and fix what it finds', 'mix'],
-      ['Compare to a song you love', 'compare'],
       ['Listen on earbuds, the phone speaker and in the car', 'finish'],
     ]],
     ['Finish', [
@@ -88,7 +87,7 @@
   });
 
   /* ---------- fix cards ---------- */
-  const badge = (k) => (k === 'ok' ? '<span class="badge ok">✓ BandLab help</span>' : '<span class="badge unsure">? check your app</span>');
+  const badge = (k) => (k === 'ok' ? '<span class="badge ok">✓ BandLab help</span>' : k === 'you' ? '<span class="badge you">✓ checked in your app</span>' : '<span class="badge unsure">? check your app</span>');
   function fixHTML(key, n, open) {
     const f = A.FIXES[key]; if (!f) return '';
     const fill = (t) => t.replace('{n}', n || 2);
@@ -227,28 +226,6 @@
 
   });
 
-  /* ---------- reference compare ---------- */
-  $('#runCompare').addEventListener('click', async () => {
-    const fr = $('#fRef').files[0], fm = $('#fMine').files[0];
-    const out = $('#cmpResults'), st = statusFn($('#cmpStatus'));
-    if (!fr || !fm) { out.innerHTML = '<p class="note">Pick both songs first 💜</p>'; return; }
-    out.innerHTML = ''; $('#runCompare').disabled = true;
-    try {
-      const r = await analyzeFile(fr, st, 'the song you love');
-      r.buf = null;
-      const m = await analyzeFile(fm, st, 'your mix');
-      const f = []; A.compareRef(m.info, r.info, f);
-      out.innerHTML = `<canvas class="chart" id="cCmp"></canvas>
-        <p class="small">Gold is your mix, purple is the song you love. Where gold sits above purple, you have more of that sound. Where it's below, you have less.</p>
-        ${findingsHTML(f)}
-        <p class="small muted">Numbers for nerds: yours ${A.fmt(m.info.lufs)} LUFS · reference ${A.fmt(r.info.lufs)} LUFS</p>
-        <p class="note small">Different songs <i>should</i> sound a bit different, so don't chase a perfect match. Fix the biggest differences that you can actually hear.</p>`;
-      drawCurves($('#cCmp'), m.info.curve, r.info.curve, ['your mix', 'reference']);
-      st('');
-    } catch (e) { console.error(e); st(''); out.innerHTML = errMsg(e); }
-    $('#runCompare').disabled = false;
-  });
-
   /* ---------- layering ---------- */
   $('#runLayers').addEventListener('click', () => { $('#layerResults').innerHTML = window.SongLayers.render(window.SongLayers.analyze($('#lyrics').value)); });
   $('#sampleLyrics').addEventListener('click', () => { $('#lyrics').value = window.SongLayers.SAMPLE; $('#runLayers').click(); });
@@ -256,12 +233,10 @@
 
   /* ---------- starter chain ---------- */
   const CHAIN = [
-    ['1. EQ: cut the rumble', 'rumble'],
-    ['2. EQ: clear the mud (if your voice sounds boxy)', 'mud'],
-    ['3. Compressor: even out loud and soft lines', 'uneven'],
-    ['4. DeEsser: soften the S sounds', 'sibilance'],
-    ['5. A little shine (optional)', 'dull'],
-    ['6. Reverb + delay: R&B space', 'space'],
+    ['1. Graphic EQ: clean and clear', 'vocaleq'],
+    ['2. DIGI Comp: even out loud and soft lines', 'uneven'],
+    ['3. DeEsser: soften the S sounds', 'sibilance'],
+    ['4. Studio Reverb + D-Delay: R&B space', 'space'],
   ];
   $('#chain').innerHTML = CHAIN.map(([t, k]) => `<div class="finding info chainstep"><h4>${t}</h4>${fixHTML(k)}</div>`).join('');
 

@@ -8,8 +8,17 @@
   const FX = (track) => `Tap the <b>Fx</b> pill on your <b>${track}</b> track. That opens the effects list (BandLab calls it the Fx Browser).`;
   const NEW = 'Tap <b>+ Create New Preset</b> so you can build your own chain of effects (up to 8 in one preset).';
 
-  const GFIND = (track) => `Tap the <b>Fx</b> pill on your <b>${track}</b> track and look in the <b>Tone</b> section for <b>Graphic EQ</b>: a row of sliders, each one for a range from low (left) to high (right). BandLab's own vocal tutorial uses it.`;
-  const GNOTE = ['?', 'BandLab\'s pages don\'t say outright whether Graphic EQ is free. It isn\'t on their members-only list. If it asks you to join when you add it, it\'s paid, so use the no-effects way. Slider frequencies vary, so use the one closest to the number given.'];
+  const GFIND = (track) => `Tap the <b>Fx</b> pill on your <b>${track}</b> track, open the <b>Tone</b> section, and add <b>Graphic EQ</b>. Set the sliders like this (anything at 0 stays where it is):`;
+  const GBANDS = ['100', '200', '400', '800', '1.6k', '3.2k', '6.4k', 'Level'];
+  const GEQ = (vals) => `<div class="geq" aria-label="Graphic EQ settings">${GBANDS.map((b) => {
+    const v = vals[b] || 0, hgt = Math.min(48, Math.abs(v) * 6);
+    return `<div class="gb${v < 0 ? ' cut' : v > 0 ? ' boost' : ''}"><span class="gv">${v > 0 ? '+' : ''}${v}</span><span class="gbar"><i style="height:${hgt}%;${v >= 0 ? 'bottom' : 'top'}:50%"></i></span><span class="gl">${b}</span></div>`;
+  }).join('')}</div><span class="small">Numbers are dB. Gold = turn up, purple = turn down. Leave <b>Level</b> at 0.</span>`;
+  const GNOTE = ['you', 'Graphic EQ is free and has sliders at 100, 200, 400, 800, 1.6k, 3.2k and 6.4k Hz, plus Level (the EQ\'s overall volume). You checked this in your app.'];
+  const DELAY_TABLE = `<b>Time</b>: set it to a quarter note, one echo per beat. If it shows note values, pick <b>1/4</b>. If it shows milliseconds, use your song's tempo (BPM):
+    <div class="tablewrap"><table class="vol mini"><tr><th>BPM</th><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr>
+    <tr><th>ms</th><td>1000</td><td>857</td><td>750</td><td>667</td><td>600</td></tr></table></div>
+    <span class="small">Other tempos: 60,000 ÷ BPM = ms. For a shorter echo, use half that number (an eighth note).</span>`;
 
   const FIXES = {
     vocal_quiet: {
@@ -47,40 +56,48 @@
           'If you used Suno stems, find the ones that sit in the same range as your voice: usually <b>keys / piano / guitar / synth / "other"</b> and any Suno backing vocals.',
           'Pull just those down 2–3 dB. Leave the drums and bass where they are, so the beat still hits.'],
           start: 'Keys/other stems −3 dB.' },
-        { label: '🆓 Free: Graphic EQ on the beat', steps: [GFIND('beat'),
-          'Find the slider closest to <b>2,500 Hz</b> (it may say 2.5k, 2k or 3k) and pull it <b>down</b>.',
-          'If the sliders next to it are close (2k and 3k), pull them down a little too, for a gentle dip.'],
-          start: '−3 dB on the slider closest to 2,500 Hz.' },
+        { label: '🆓 Free: Graphic EQ on the beat', steps: [GFIND('beat (or the keys/other stems)'), GEQ({ '1.6k': -2, '3.2k': -3 })],
+          start: '1.6k −2 dB and 3.2k −3 dB on the beat.' },
         { label: '💎 Members: Visual EQ', member: true, steps: [FX('beat'), NEW, 'Add <b>Visual EQ</b>.',
           'Make a <b>peaking</b> band (a bump you can push up or down) around <b>2,500 Hz</b> and pull it <b>down</b>, wide and gentle.'],
           start: '2,500 Hz, −3 dB, wide.' },
       ],
-      listen: 'Switch the change on and off while you sing along. With it on, your words should get clearer, but the beat should barely sound different on its own.',
-      notes: [GNOTE, ['ok', 'BandLab\'s Membership FAQ lists Visual EQ as members-only.']],
+      listen: 'Switch the EQ on and off while you sing along. With it on, your words should get clearer, but the beat should barely sound different on its own.',
+      notes: [GNOTE],
+    },
+    vocaleq: {
+      title: 'A starting Graphic EQ for an iPhone-mic R&B vocal',
+      ways: [
+        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), GEQ({ 100: -6, 200: -2, 400: -2, '3.2k': 1, '6.4k': 2 }),
+          'Then fine-tune one slider at a time. If your voice sounds thin, put <b>200</b> back toward 0. If it sounds boxy, lower <b>400</b> or <b>800</b> a bit more. If S sounds hiss, bring <b>6.4k</b> back down.'],
+          start: '100 −6, 200 −2, 400 −2, 3.2k +1, 6.4k +2, everything else 0.' },
+        { label: '💎 Members: Visual EQ', member: true, steps: [FX('lead vocal'), NEW, 'Add <b>Visual EQ</b>. Turn on the <b>highpass</b> around 90 Hz, dip about 300 Hz by 2–3 dB, and add a gentle lift around 6,000–10,000 Hz.'],
+          start: 'Highpass 90 Hz, −3 dB at 300 Hz, +2 dB at 8 kHz.' },
+      ],
+      listen: 'Clean (no rumble), clear (not boxy), and open on top, but still warm. Flip the EQ on and off: "on" should sound clearer, not just louder.',
+      notes: [GNOTE],
     },
     mud: {
       title: 'Clean up the muddy low-middle',
       ways: [
+        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), GEQ({ 100: -6, 200: -2, 400: -3 }),
+          'If the beat still sounds cloudy, add Graphic EQ to the beat too and lower <b>200</b> and <b>400</b> by 2 dB.'],
+          start: 'Vocal: 100 −6, 200 −2, 400 −3.' },
         { label: '🆓 Free: no effects needed', steps: ['<b>Next time you record:</b> step back a little (a hand-span, not closer) and record in a closet or a room with soft stuff. Being too close and a bare room are the two biggest causes of a boxy phone vocal.',
           MIX, 'If the beat is the muddy part, lower the Suno <b>bass</b> or <b>keys</b> stem about 2 dB.'],
           start: 'Bass or keys stem −2 dB.' },
-        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'),
-          'Pull the <b>lowest sliders</b> (below about 100 Hz) all the way down. That removes rumble you don\'t need.',
-          'Find the slider closest to <b>300 Hz</b> (it might say 250 or 400) and pull it <b>down</b> a little.',
-          'Try the same 300 Hz dip on the beat if it still sounds cloudy.'],
-          start: 'Lowest sliders all the way down, then −3 dB near 300 Hz.' },
         { label: '💎 Members: Visual EQ', member: true, steps: [FX('lead vocal'), NEW, 'Add <b>Visual EQ</b>.',
           'Turn on the <b>highpass</b> filter around <b>90 Hz</b>.', 'Add a <b>peaking</b> band around <b>300 Hz</b> and pull it down.'],
           start: 'Highpass ~90 Hz, then −3 dB at 300 Hz, medium width.' },
       ],
       listen: 'Mud sounds like a blanket over the song, or singing into a cardboard box. When it\'s fixed, things sound clearer and less "boomy-boxy" without getting thin.',
-      notes: [GNOTE, ['ok', 'BandLab\'s help suggests cutting below about 80–100 Hz on vocals with an EQ from the Fx browser.']],
+      notes: [GNOTE],
     },
     boomy: {
       title: 'Calm the bass down a bit',
       ways: [
         { label: '🆓 Free: no effects needed', steps: [MIX, 'Find the bass / 808 stem (or the beat if it\'s one file) and lower it about <b>2 dB</b>.'], start: 'Bass −2 dB.' },
-        { label: '🆓 Free: Graphic EQ (one-file beats)', steps: [GFIND('beat'), 'Pull the slider closest to <b>80 Hz</b> (it may say 60 or 100) down a little.'], start: '−2 dB near 80 Hz.' },
+        { label: '🆓 Free: Graphic EQ (one-file beats)', steps: [GFIND('beat'), GEQ({ 100: -3 })], start: '100 −3 dB on the beat.' },
         { label: '💎 Members: Visual EQ', member: true, steps: [FX('beat'), NEW, 'Add <b>Visual EQ</b> and pull down a peaking band around <b>80 Hz</b>.'], start: '−2 dB at 80 Hz.' },
       ],
       listen: 'On wired earbuds the bass should feel full but not rattly, and it shouldn\'t cover the vocal. Check in the car or on a speaker too, since earbuds can hide too much bass.',
@@ -89,10 +106,10 @@
     harsh: {
       title: 'Soften the harsh, stingy highs',
       ways: [
+        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), GEQ({ '3.2k': -2 }),
+          'If it\'s the beat\'s hi-hats that sting, put Graphic EQ on the beat (or the drum stem) and lower <b>6.4k</b> by 2 dB instead.'], start: 'Vocal 3.2k −2 dB. Hi-hats: 6.4k −2 dB on the beat.' },
         { label: '🆓 Free: no effects needed', steps: ['<b>Next time you record:</b> sing slightly across the phone instead of straight into it, and don\'t push the loud notes so close. Phone mics get harsh fast.',
-          MIX, 'If it\'s the beat\'s hi-hats that sting, lower the drum stem 1–2 dB.'], start: 'Drums −1 dB.' },
-        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), 'Find the slider closest to <b>3,500 Hz</b> (3k or 4k) and pull it down gently.',
-          'For stingy hi-hats, do the same on the beat with the sliders around <b>6,000–8,000 Hz</b>.'], start: '−2 dB near 3,500 Hz.' },
+          MIX, 'If it\'s the hi-hats, lower the drum or percussion stem 1–2 dB.'], start: 'Drums −1 dB.' },
         { label: '💎 Members: Visual EQ', member: true, steps: [FX('lead vocal'), NEW, 'Add <b>Visual EQ</b> and pull a <b>peaking</b> band around <b>3,500 Hz</b> down gently.'], start: '−2 dB at 3,500 Hz, medium width.' },
       ],
       listen: 'Harsh sounds like it pokes your ears at higher volume. When it\'s fixed you can turn it up without wincing, and it still sounds clear.',
@@ -101,46 +118,53 @@
     sibilance: {
       title: 'Tame the sharp "S" and "T" sounds',
       ways: [
-        { label: '🆓 Likely free: DeEsser', steps: [FX('lead vocal'), NEW, 'Add <b>DeEsser</b>. It only turns down sharp "sss" sounds and leaves the rest alone.', 'Turn the amount up until the S sounds stop hissing.'],
-          start: 'BandLab\'s own guide suggests −5 to −10 dB of reduction to start.' },
+        { label: '🆓 Free: DeEsser', steps: [FX('lead vocal'), NEW, 'Add <b>DeEsser</b>. It only turns down sharp "sss" sounds and leaves the rest alone. It has two knobs:',
+          '<b>Frequency</b> = which "sss" sound it listens for. Most women\'s S sounds sit around 6,000–8,000 Hz. Lower voices are more like 5,000–6,500 Hz.',
+          '<b>Threshold</b> = how easily it kicks in. Lower it (more negative) until the S sounds stop hissing.',
+          'Tip: find a line with lots of S sounds and loop it while you turn the knobs.'],
+          start: 'Frequency 6,500 Hz. Threshold −20 dB, then lower it a few dB at a time until the S sounds soften.' },
         { label: '🆓 Free: no effects needed', steps: ['<b>Next time you record:</b> turn the phone slightly off to the side of your mouth. S sounds shoot straight forward, so a small angle softens them a lot.',
           'On doubles and harmonies, cut the S off early (sing "ye" instead of "yes") so they don\'t stack into a hiss.'], start: 'Angle the phone about 20° to the side.' },
       ],
-      listen: 'Go too far and you\'ll sound lispy ("thh" instead of "s"). Stop just before that.',
-      notes: [['ok', 'DeEsser and the −5 to −10 dB start come from BandLab\'s vocal mixing guide.'], ['?', 'DeEsser isn\'t on BandLab\'s list of members-only effects, so it should be free, but no page says so directly.']],
+      listen: 'Go too far and you\'ll sound lispy ("thh" instead of "s"). Stop just before that. If it doesn\'t seem to catch the S at all, move Frequency up or down 1,000 Hz and try again.',
+      notes: [['you', 'DeEsser has Frequency (Hz) and Threshold (dB). You checked this in your app.']],
     },
     dull: {
       title: 'Add a little shine on top',
       ways: [
+        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), GEQ({ '3.2k': 1, '6.4k': 3 }), '6.4k is the highest slider, so it\'s your "shine" control. Go up slowly.'], start: '3.2k +1, 6.4k +3.' },
         { label: '🆓 Free: no effects needed', steps: ['<b>Next time you record:</b> face the phone\'s mic (bottom edge) more directly, and record somewhere with fewer heavy blankets right around you. Too much padding can make a voice dark.'], start: 'Mic pointed at your mouth, a hand-span away.' },
-        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), 'Push the <b>highest sliders</b> (around 8,000–12,000 Hz) up a little.'], start: '+2 dB on the top one or two sliders.' },
         { label: '💎 Members: One Knob "Brighter" or Visual EQ', member: true, steps: [FX('lead vocal'), 'Try the <b>One Knob → Brighter</b> preset and turn it up slowly.', 'Or in a custom preset with <b>Visual EQ</b>, push a band up around <b>10,000 Hz</b>.'], start: 'Brighter at a low setting, or +2 dB around 10,000 Hz.' },
       ],
-      listen: 'Your voice should sound more open and "expensive", with breath and detail. If the S sounds start hissing, back off or add DeEsser.',
-      notes: [GNOTE, ['ok', 'BandLab\'s Membership FAQ lists One Knobs and Visual EQ as members-only.']],
+      listen: 'Your voice should sound more open and "expensive", with breath and detail. If the S sounds start hissing, back off or turn up the DeEsser.',
+      notes: [GNOTE],
     },
     uneven: {
       title: 'Even out your loud and quiet lines',
       ways: [
-        { label: '🆓 Likely free: a basic compressor', steps: [FX('lead vocal'), NEW, 'Add a compressor, the effect that automatically turns down your loudest moments. BandLab\'s guides name <b>Standard Compressor</b>, <b>DIGI Comp</b> and <b>FBK Compressor</b>.',
-          'Set <b>Ratio</b> to about 3:1.', 'Turn up the threshold knob (on the Standard Compressor it\'s called <b>Squeeze</b>) until the loudest lines get pulled down a few dB.',
-          'Set <b>Attack</b> around 10 ms and <b>Release</b> around 100 ms.'],
-          start: 'Ratio 3:1, Attack ~10 ms, Release ~100 ms. Squeeze/threshold set so loud lines come down ~3–6 dB.' },
-        { label: '🆓 Free: no effects needed', steps: ['Tap your vocal track, then the dropdown, and choose <b>Volume</b> automation. Draw the loud lines down a bit and the quiet lines up a bit. ' + '(BandLab blog)', '<b>Next time you record:</b> lean back a little on big notes and in a little on soft ones.'],
+        { label: '🆓 Free: DIGI Comp', steps: [FX('lead vocal'), NEW, 'Add <b>DIGI Comp</b>. A compressor automatically turns down your loudest moments. Here\'s what each knob does:',
+          '<b>Threshold</b> (dB): the volume where it starts working. Lower = it works on more of your singing.',
+          '<b>Ratio</b>: how hard it turns loud parts down. 3 means "3:1", gentle and natural.',
+          '<b>Attack</b> (ms): how fast it grabs a loud note. <b>Release</b> (ms): how fast it lets go.',
+          '<b>Knee</b> (dB): how smoothly it kicks in. Higher = smoother and less noticeable.',
+          'Lower the Threshold until the loudest lines sound a little tamer than the rest.',
+          'Your vocal will get a bit quieter overall, and DIGI Comp has no "turn it back up" knob. So afterwards, raise your vocal\'s slider in <b>Mix View</b> until it sits right again.'],
+          start: 'Threshold −18 dB (lower if needed), Ratio 3, Attack 10 ms, Release 100 ms, Knee 6 dB.' },
+        { label: '🆓 Free: no effects needed', steps: ['Tap your vocal track, then the dropdown, and choose <b>Volume</b> automation. Draw the loud lines down a bit and the quiet lines up a bit.', '<b>Next time you record:</b> lean back a little on big notes and in a little on soft ones.'],
           start: 'Loud lines −2 dB, soft lines +2 dB.' },
       ],
-      listen: 'Quiet words shouldn\'t disappear and loud notes shouldn\'t jump out. If it sounds flat, squeezed or "pumping", ease off the compressor.',
-      notes: [['ok', 'Standard Compressor (with Squeeze, Attack, Release, Ratio), DIGI Comp and FBK Compressor are from BandLab\'s compression guide.'], ['?', 'Only Multi-Band Comp is on BandLab\'s members-only list. The basic compressors should be free, but no page says so directly.']],
+      listen: 'Quiet words shouldn\'t disappear and loud notes shouldn\'t jump out. If it sounds flat, squeezed or "pumping", raise the Threshold a few dB or lower the Ratio to 2.',
+      notes: [['you', 'DIGI Comp has Attack and Release (ms), Threshold and Knee (dB), and Ratio. You checked this in your app.']],
     },
     rumble: {
       title: 'Cut the low rumble under your voice',
       ways: [
-        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), 'Pull the <b>lowest sliders</b> (anything below about 100 Hz) all the way down.'], start: 'Everything below ~100 Hz all the way down.' },
+        { label: '🆓 Free: Graphic EQ', steps: [GFIND('lead vocal'), GEQ({ 100: -6 }), 'Still rumbly? Take 100 down further. Your voice barely uses that slider.'], start: '100 −6 dB.' },
         { label: '🆓 Free: no effects needed', steps: ['<b>Next time you record:</b> rest the phone on something soft instead of holding it, turn off fans and AC, and don\'t tap your foot near it.'], start: 'Phone on a folded towel.' },
         { label: '💎 Members: Visual EQ', member: true, steps: [FX('lead vocal'), NEW, 'Add <b>Visual EQ</b> and turn on the <b>highpass</b> filter.'], start: 'Highpass around 90 Hz (up to 120 Hz if still boomy).' },
       ],
       listen: 'Your voice shouldn\'t sound thinner, just cleaner. Phone mics pick up AC hum, traffic and handling bumps down there.',
-      notes: [GNOTE, ['ok', 'BandLab\'s help suggests cutting below about 80–100 Hz on vocals.']],
+      notes: [GNOTE],
     },
     noise: {
       title: 'Lower the background noise in your recording',
@@ -149,17 +173,17 @@
           'Turn off fans and AC, and put the phone on Do Not Disturb.', 'Sing about a hand-span (6–8 inches) from the phone\'s mic. Closer means more voice and less room.'],
           start: 'Re-record one test line in a closet and compare.' },
         { label: '🆓 Free: clean up what you have', steps: ['Delete or trim the empty parts of the vocal track between your lines, so the noise doesn\'t play there.',
-          'For hiss: ' + GFIND('lead vocal') + ' Gently pull down the highest sliders (around 8,000 Hz and up). BandLab\'s help suggests this for static hiss.'],
-          start: 'Trim the gaps, then −2 dB on the top sliders.' },
+          'For hiss: ' + GFIND('lead vocal'), GEQ({ 100: -6, '6.4k': -2 })],
+          start: 'Trim the gaps. Then 100 −6 (hum) and 6.4k −2 (hiss).' },
         { label: '💎 Maybe paid: Voice Cleaner / Gater', member: true, steps: ['BandLab has a <b>Voice Cleaner</b> in the track menu. I couldn\'t confirm whether it\'s free.', '<b>Gater</b> (a gate that silences the gaps) is members-only.'], start: 'Try Voice Cleaner and see if it asks you to join.' },
       ],
       listen: 'In the quiet gaps between lines, listen for hiss, hum or room echo.',
-      notes: [['ok', 'Gater is on BandLab\'s members-only list. The hiss tip is from BandLab\'s noise help page.'], ['?', 'Voice Cleaner\'s price isn\'t stated on BandLab\'s pages.']],
+      notes: [GNOTE, ['ok', 'Gater is on BandLab\'s members-only list.']],
     },
     thin: {
       title: 'Add some weight to the bottom',
       steps: [MIX, 'Raise the bass / 808 / drum stem about <b>2 dB</b>.',
-        'If there\'s a highpass on the beat, lower its setting or turn it off.'],
+        'If you lowered the <b>100</b> slider on the beat\'s Graphic EQ, put it back toward 0.'],
       start: 'Bass +2 dB.',
       listen: 'The song should feel fuller and warmer, but your voice shouldn\'t get covered.',
       notes: [['ok', 'Mix View sliders are on BandLab\'s pages.']],
@@ -226,14 +250,20 @@
     space: {
       title: 'Add a little space around your voice (R&B shine)',
       ways: [
-        { label: '🆓 Likely free: Reverb + Delay', steps: [FX('lead vocal'), NEW, 'Add a basic <b>Reverb</b> and turn its <b>Mix</b> knob down low. Mix sets how much room sound you hear.',
-          'Optional: add a <b>Delay</b> (echo) set to a quarter note, very low. BandLab suggests this for vocals.'],
-          start: 'Reverb Mix low (around 15–20%). Delay low enough that you only notice it when it\'s gone.' },
+        { label: '🆓 Free: Studio Reverb', steps: [FX('lead vocal'), NEW, 'Add <b>Studio Reverb</b>. Its three knobs:',
+          '<b>Mix</b> (%): how much reverb you hear. This is the main one.',
+          '<b>Size</b> (%): how big the room sounds. Bigger = longer tail.',
+          '<b>Tone</b> (%): how bright the reverb is. Lower keeps it warm and stops the S sounds from fizzing.'],
+          start: 'Lead vocal: Mix 15%, Size 45%, Tone 40%. Adlibs and harmonies: Mix 25–30%.' },
+        { label: '🆓 Free: D-Delay (optional echo)', steps: ['Add <b>D-Delay</b> after the reverb. It repeats your voice softly to make it feel bigger.', DELAY_TABLE,
+          '<b>Feedback</b> (%) = how many repeats. <b>High pass</b> / <b>Low pass</b> (Hz) trim the echo\'s lows and highs so it doesn\'t clutter your words.',
+          '<b>Dry level</b> = your normal voice (leave it as is). <b>Wet level</b> = the echo. Keep it much lower than Dry. <b>Volume</b> (dB) = overall level, leave at 0.'],
+          start: 'Time = quarter note (see table), Feedback 20%, High pass 300 Hz, Low pass 5,000 Hz, Wet level about ¼ of the Dry level, Volume 0 dB.' },
         { label: '💎 Members: Vocal Verb', member: true, steps: [FX('lead vocal'), NEW, 'Add <b>Vocal Verb</b> (a reverb made for vocals) and turn on <b>ducking</b>, so the reverb steps back while you sing and blooms in the gaps.'],
           start: 'Vocal Verb Mix around 15–20%.' },
       ],
-      listen: 'Your voice should feel smooth and part of the beat. If the words get blurry or far away, lower the Mix.',
-      notes: [['ok', 'The basic Reverb with a Mix knob, and a quarter-note delay for vocals, are from BandLab\'s blog. Vocal Verb is on the members-only list.'], ['?', 'Basic Reverb and Delay aren\'t on the members-only list, so they should be free, but no page says so directly.']],
+      listen: 'Your voice should feel smooth and part of the beat, not dry and "pasted on". If the words get blurry or far away, lower the reverb Mix or the delay Wet level. A good test: you should miss the effect when you turn it off, but not really notice it when it\'s on.',
+      notes: [['you', 'Studio Reverb (Mix, Tone, Size in %) and D-Delay (Time, High pass, Low pass, Feedback, Dry level, Wet level, Volume) match what you see in your app.'], ['?', 'I\'m not sure if D-Delay\'s Time shows milliseconds or note values (like 1/4). The table covers both.']],
     },
   };
 
@@ -305,42 +335,5 @@
     return { diffs, series, med };
   }
 
-  /* reference compare */
-  const BAND_WORDS = {
-    sub: { name: 'deep sub-bass (20–60 Hz)', more: 'boomy', less: 'lighter at the very bottom', fixMore: 'boomy', fixLess: 'thin' },
-    bass: { name: 'bass and kick (60–150 Hz)', more: 'bass-heavy', less: 'thinner in the bass', fixMore: 'boomy', fixLess: 'thin' },
-    mud: { name: 'low-middle "mud zone" (150–450 Hz)', more: 'muddier / boxier', less: 'a bit hollow', fixMore: 'mud', fixLess: null },
-    mid: { name: 'middle, the body of voices and keys (450–2,000 Hz)', more: 'more honky or nasal', less: 'scooped in the middle', fixMore: null, fixLess: null },
-    presence: { name: 'presence, where words cut through (2,000–5,000 Hz)', more: 'pokier or harsher', less: 'less clear, your words don\'t cut through as much', fixMore: 'harsh', fixLess: 'dull' },
-    harsh: { name: 'brightness, S sounds and hi-hats (5,000–9,000 Hz)', more: 'sharper or hissier', less: 'duller', fixMore: 'sibilance', fixLess: 'dull' },
-    air: { name: 'air and sparkle (9,000–16,000 Hz)', more: 'brighter or airier', less: 'darker, less sparkle', fixMore: null, fixLess: 'dull' },
-  };
-
-  function compareRef(mine, ref, out) {
-    const ld = mine.lufs - ref.lufs;
-    if (ld < -2) out.push({ lvl: ld < -5 ? 'bad' : 'warn', title: `Yours is ${fmt(-ld)} dB quieter than your reference`, plain: `Yours: ${fmt(mine.lufs)} LUFS, reference: ${fmt(ref.lufs)} LUFS. If you haven\'t mastered yet, that\'s normal. Mastering closes this gap.`, fix: 'quiet' });
-    else if (ld > 2) out.push({ lvl: 'warn', title: `Yours is ${fmt(ld)} dB louder than your reference`, plain: 'Louder isn\'t always better. It can flatten the punch.', fix: 'loud' });
-    else out.push({ lvl: 'good', title: 'Loudness matches your reference', plain: `Within ${fmt(Math.abs(ld))} dB, nice.` });
-
-    const diffs = Object.keys(BAND_WORDS).map((k) => ({ k, d: mine.bands[k] - ref.bands[k] })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-    let any = false;
-    for (const { k, d } of diffs) {
-      if (Math.abs(d) < 2.5) continue;
-      any = true;
-      const w = BAND_WORDS[k], more = d > 0;
-      out.push({ lvl: Math.abs(d) > 5 ? 'bad' : 'warn', title: `More ${more ? '' : 'less '}${w.name.split(' (')[0]}`.replace('More less', 'Less'), plain: `In the ${w.name}, yours has about ${fmt(Math.abs(d))} dB ${more ? 'more' : 'less'} than your reference. So it sounds ${more ? w.more : w.less}.`, fix: more ? w.fixMore : w.fixLess });
-    }
-    if (!any) out.push({ lvl: 'good', title: 'Your tone balance is close to your reference', plain: 'No range is off by more than about 2.5 dB. Nice!' });
-
-    if (mine.channels > 1 && ref.channels > 1) {
-      const wd = mine.width - ref.width;
-      if (wd < -5) out.push({ lvl: 'info', title: 'Yours is narrower than your reference', plain: 'The reference spreads more sound to the left and right.', fix: 'narrow' });
-      else if (wd > 5) out.push({ lvl: 'info', title: 'Yours is wider than your reference', plain: 'Check that it still sounds full on one phone speaker.', fix: 'wide' });
-    }
-    const pd = mine.plr - ref.plr;
-    if (pd < -3) out.push({ lvl: 'warn', title: 'Yours is more squeezed than your reference', plain: 'Your drums have less room to punch than the reference\'s.', fix: 'squashed' });
-    else if (pd > 4 && ld < -2) out.push({ lvl: 'info', title: 'Yours has more "breathing room" than the reference', plain: 'That\'s normal before mastering. Mastering will tighten it up.' });
-  }
-
-  window.SongAdvice = { FIXES, checkVocal, checkMix, checkBalance, compareRef, fmt, mmss };
+  window.SongAdvice = { FIXES, checkVocal, checkMix, checkBalance, fmt, mmss };
 })();
